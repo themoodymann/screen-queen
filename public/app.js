@@ -289,7 +289,7 @@ function homeHTML() {
     return `
       <section class="stack screen-home">
         <h1 class="home-title"><span>Screen</span> <span>Queen</span></h1>
-        <p class="tagline">Movie quiz for as many friends as you like, each with a phone or tablet.</p>
+        <p class="tagline">Movie quiz with as many friends as you like, each with a phone or tablet.</p>
         <p id="home-error" class="muted"></p>
         <div class="card join-block">
           <h2>Open this on the phones</h2>
@@ -302,7 +302,7 @@ function homeHTML() {
   return `
     <section class="stack">
       <h1 class="home-title"><span>Screen</span> <span>Queen</span></h1>
-      <p class="tagline">Movie quiz for as many friends as you like, each with a phone or tablet.</p>
+      <p class="tagline">Movie quiz with as many friends as you like, each with a phone or tablet.</p>
       <div id="live" class="stack"></div>
       <div id="join-box" class="card stack" hidden>
         <label>Game code <input id="code" type="text" autocomplete="off" maxlength="12" placeholder="MINT"></label>
@@ -326,7 +326,7 @@ function lobbyHTML(state) {
     return `
       <section class="stack screen-lobby">
         <h1 class="home-title"><span>Screen</span> <span>Queen</span></h1>
-        <p class="tagline">Movie quiz for as many friends as you like, each with a phone or tablet.</p>
+        <p class="tagline">Movie quiz with as many friends as you like, each with a phone or tablet.</p>
         <div class="lobby-split">
           <div class="lobby-join">
             <canvas id="join-qr" class="qr" aria-label="QR code for the phone address"></canvas>
