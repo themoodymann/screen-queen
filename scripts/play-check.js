@@ -68,7 +68,7 @@ const home = await request('GET', '/');
 assert.match(home.text, /Screen Queen/);
 assert.doesNotMatch(home.text, /Track Attack/);
 const css = await request('GET', '/style.css');
-assert.match(css.text, /background\.svg/);
+assert.match(css.text, /background\.jpg/);
 assert.doesNotMatch(css.text, /background\.png/);
 const appJs = await request('GET', '/app.js');
 assert.match(appJs.text, /https:\/\/www\.youtube\.com\/embed\//);
