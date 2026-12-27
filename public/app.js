@@ -2373,7 +2373,7 @@ function bind() {
       }
       if (act === 'create') {
         await unlockAudio();
-        const data = await post('/api/games', {});
+        const data = await post('/api/games', { fresh: true });
         localStorage.setItem('sq-host', data.token);
         sessionStorage.setItem('sq-role', 'host');
         connect();
