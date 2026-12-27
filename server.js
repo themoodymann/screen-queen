@@ -4,6 +4,7 @@ import os from 'os';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { keepAwake, onTermux } from './lib/awake.js';
+import { openBrowser } from './lib/browser.js';
 import * as game from './lib/game.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)));
@@ -311,6 +312,8 @@ else if (onTermux()) console.log('  Leave the screen on. To keep playing with it
 if (onTermux()) console.log('  Other phones join on the same Wi-Fi, or on this phone\'s hotspot.');
 else console.log('  If a phone cannot connect, allow Node through the firewall.');
 console.log('');
+
+openBrowser(`http://localhost:${port}`);
 
 setInterval(() => {
   for (const set of subscribers.values()) {
