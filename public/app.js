@@ -117,8 +117,9 @@ function winChoice(win) {
   return winText(win);
 }
 
-function answerRule() {
-  return 'Title, year, and one fact';
+function answerRule(state) {
+  const count = Number(state?.listCount) || 4;
+  return `Title, year, and one fact · ${count} choices`;
 }
 
 function roundEyebrow(state) {
@@ -444,7 +445,12 @@ function playerTools(state) {
   const setup = running(state) ? `
     <div class="card stack">
       <h2>How you answer</h2>
-      <p class="muted">Each film is one screen: four titles, the year, and four facts.</p>
+      <p class="muted">Each film is one screen: title, year, and one fact. Up to this many choices each.</p>
+      <div id="list-size" class="stack">
+        <div class="choices">
+          ${(state.listCounts || []).map((count) => `<button type="button" data-act="artist-options" data-count="${count}">${count}</button>`).join('')}
+        </div>
+      </div>
     </div>` : '';
   return `
     ${setup}
@@ -974,7 +980,8 @@ function patch(state) {
   if (board) board.innerHTML = scoreList(state);
   const fair = document.getElementById('fair');
   if (fair) {
-    fair.textContent = 'Each film is one screen: four titles, the year, and four facts.';
+    const count = Number(state.listCount) || 4;
+    fair.textContent = `Each film is one screen: ${count} titles, the year, and up to ${count} facts.`;
   }
   const pool = document.getElementById('pool');
   if (pool) {
