@@ -59,8 +59,33 @@ function embedOk(text) {
   return value.replace(/\s+/g, ' ').trim().length > 12;
 }
 
+function findChrome() {
+  if (process.env.CHROME_PATH) return process.env.CHROME_PATH;
+  const candidates = process.platform === 'win32'
+    ? [
+        'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+        'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+        path.join(process.env.LOCALAPPDATA || '', 'Google', 'Chrome', 'Application', 'chrome.exe'),
+      ]
+    : process.platform === 'darwin'
+      ? [
+          '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+          '/Applications/Chromium.app/Contents/MacOS/Chromium',
+        ]
+      : [
+          '/usr/bin/google-chrome',
+          '/usr/bin/google-chrome-stable',
+          '/usr/bin/chromium',
+          '/usr/bin/chromium-browser',
+        ];
+  const found = candidates.find((candidate) => candidate && fs.existsSync(candidate));
+  if (found) return found;
+  if (process.platform !== 'win32' && process.platform !== 'darwin') return 'google-chrome';
+  throw new Error('Could not find Chrome. Set CHROME_PATH to your Chrome/Chromium binary.');
+}
+
 async function verify(ids) {
-  const chrome = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
+  const chrome = findChrome();
   const userData = path.join(os.tmpdir(), 'sq-chrome-apply');
   fs.rmSync(userData, { recursive: true, force: true });
   const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--remote-debugging-port=9336', `--user-data-dir=${userData}`, '--no-first-run', 'about:blank'], { stdio: 'ignore' });
